@@ -18,7 +18,7 @@ func BenchmarkAudit(b *testing.B) {
 	for _, n := range []int{1, 4, 8} {
 		b.Run(fmt.Sprint(n), func(b *testing.B) {
 			for b.Loop() {
-				audit(files, n)
+				process(files, n)
 			}
 		})
 	}

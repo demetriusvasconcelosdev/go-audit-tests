@@ -17,6 +17,12 @@ The audit package runs sequential or concurrent aggregation with an injected rea
 Run `go test -race ./...` and `go vet ./...`.
 
 <!-- fluxo -->
+## Regras da auditoria
+
+- Cada arquivo em `logs/*.json` deve conter um array de eventos. O [leitor](internal/logfile) soma uma ocorrência por registro usando o valor de `type` como chave. Eventos iguais contam separadamente.
+- Um arquivo ilegível ou com JSON inválido contribui com uma unidade para `_errors`. Os outros arquivos continuam no processamento.
+- Com menos de dois leitores, o [agregador](internal/audit) percorre os arquivos em sequência. Com dois ou mais, distribui os caminhos por canal e consolida as contagens parciais até o encerramento de todos os leitores.
+
 ## Exemplo de execução
 
 Dois arquivos JSON em `logs/` fornecem três eventos. Com um leitor, a saída soma dois logins e um logout. A segunda etapa executa os testes do agregador.
